@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Set theme before first paint to avoid a flash of the wrong theme -->
+  <script>
+    (function () {
+      var theme = new URLSearchParams(window.location.search).get("theme") ||
+        localStorage.getItem("theme") || "dark";
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/default.css?v=4" />
+  <link rel="stylesheet" href="styles/navigation.css?v=12" />
+  <link rel="stylesheet" href="styles/projects.css?v=6" />
+  <link rel="stylesheet" href="styles/readstats.css?v=1" />
+  <script src="scripts.js?v=3" defer></script>
+  <meta name="description" content="ReadStats is a free, private reading tracker for iPhone, iPad and Android. See the app, and how one developer built and shipped it from Windows.">
+  <link rel="canonical" href="https://tyshoe.github.io/readstats.html">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tyshoe.github.io/readstats.html">
+  <meta property="og:title" content="ReadStats, a private reading tracker">
+  <meta property="og:description" content="ReadStats is a free, private reading tracker for iPhone, iPad and Android. See the app, and how one developer built and shipped it from Windows.">
+  <meta property="og:image" content="https://tyshoe.github.io/images/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>ReadStats — Tyler Shoemake</title>
+</head>
+
+<body>
+  <header class="header">
+    <a href="index.html" class="brand">tyshoe<span>.dev</span></a>
+    <nav class="nav">
+      <ul>
+        <li><a href="index.html" class="expand">About</a></li>
+        <li><a href="resume.html" class="expand">Resume</a></li>
+        <li><a href="projects.html" class="expand">Projects</a></li>
+      </ul>
+    </nav>
+
+    <button id="theme-toggle" aria-label="Toggle dark mode">
+      <svg class="icon-moon" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+      <svg class="icon-sun" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="5"></circle>
+        <line x1="12" y1="1" x2="12" y2="3"></line>
+        <line x1="12" y1="21" x2="12" y2="23"></line>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+        <line x1="1" y1="12" x2="3" y2="12"></line>
+        <line x1="21" y1="12" x2="23" y2="12"></line>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+      </svg>
+    </button>
+  </header>
+
+  <main>
+    <section class="flagship rs-hero" aria-labelledby="readstats-title">
+      <div class="flagship-inner">
+        <div class="flagship-text">
+          <div class="flagship-name">
+            <img src="./images/readstats/icon.webp" width="56" height="56" alt="">
+            <h1 id="readstats-title">ReadStats</h1>
+          </div>
+          <p class="flagship-lead">A private reading tracker for people who like stats.</p>
+          <p>
+            Log a book, start the timer and read when you want. Every session
+            adds to your stats, goals and recaps. It's free, with no ads and no
+            account, and your library stays on your device.
+          </p>
+          <dl class="flagship-totals">
+            <div><dt>books tracked</dt><dd data-total="books_tracked">2,048</dd></div>
+            <div><dt>hours read</dt><dd data-total="hours_read">1,365</dd></div>
+          </dl>
+          <div class="flagship-actions">
+            <a class="store-badge" href="https://apps.apple.com/app/id6748966946" target="_blank" rel="noopener">
+              <img src="./images/readstats/app-store.png" width="175" height="52" alt="Download ReadStats on the App Store">
+            </a>
+            <a class="btn btn-secondary" href="#android">Join the Android Beta</a>
+          </div>
+        </div>
+        <div class="demo" data-demo>
+            <video width="720" height="1560" poster="./images/readstats/video-poster.webp" preload="none" muted loop playsinline controls aria-label="A 30-second tour of ReadStats">
+                <source src="./video/readstats.mp4" type="video/mp4">
+            </video>
+            <button type="button" class="demo-btn demo-play" aria-label="Play video" hidden>
+                <svg class="when-off" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>
+                <svg class="when-on" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg>
+            </button>
+            <button type="button" class="demo-btn demo-sound" aria-label="Turn sound on" hidden>
+                <svg class="when-off" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4zM16 9.500l5 5M21 9.500l-5 5"/></svg>
+                <svg class="when-on" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4zM15.500 9a4 4 0 010 6M18.500 6.500a8 8 0 010 11"/></svg>
+            </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="rs-section" aria-labelledby="inside">
+      <div class="rs-head">
+        <h2 id="inside">Inside the app</h2>
+        <div class="rs-switch" role="group" aria-label="Device">
+          <button type="button" data-shots="iphone" aria-pressed="true">iPhone</button>
+          <button type="button" data-shots="ipad" aria-pressed="false">iPad</button>
+        </div>
+      </div>
+      <div class="rs-shots">
+        <ul id="shots-iphone" tabindex="0" aria-label="iPhone screenshots">
+          <li><h3>See when you read most</h3><p>By day of the week and time of day.</p><img src="./images/readstats/screens/iphone-stats.webp" width="520" height="842" loading="lazy" alt="Statistics screen with reading time by day and hour"></li>
+          <li><h3>Look back on your year</h3><p>A recap every month, and one for the whole year.</p><img src="./images/readstats/screens/iphone-recap.webp" width="520" height="842" loading="lazy" alt="Yearly recap card"></li>
+          <li><h3>Set your own pace</h3><p>Goals for the day, week, month or year, with medals along the way.</p><img src="./images/readstats/screens/iphone-goals.webp" width="520" height="842" loading="lazy" alt="Profile with goals and achievements"></li>
+          <li><h3>Read when you want</h3><p>Use the timer, or log it later.</p><img src="./images/readstats/screens/iphone-timer.webp" width="520" height="842" loading="lazy" alt="Reading timer above a calendar"></li>
+          <li><h3>Every book in one place</h3><p>Shelves, tags, series, ratings and reviews.</p><img src="./images/readstats/screens/iphone-library.webp" width="520" height="842" loading="lazy" alt="Library grid of book covers"></li>
+          <li><h3>Find any book in seconds</h3><p>Search or scan, and the details fill in.</p><img src="./images/readstats/screens/iphone-search.webp" width="520" height="842" loading="lazy" alt="Search results from Open Library"></li>
+          <li><h3>Make it yours</h3><p>Themes, accent colors, fonts and layouts.</p><img src="./images/readstats/screens/iphone-style.webp" width="520" height="842" loading="lazy" alt="Settings, half in the dark theme and half in the light theme"></li>
+        </ul>
+        <ul id="shots-ipad" class="wide" tabindex="0" aria-label="iPad screenshots" hidden>
+          <li><h3>See the whole picture</h3><p>Pages, hours, formats and authors side by side.</p><img src="./images/readstats/screens/ipad-stats.webp" width="800" height="920" loading="lazy" alt="Statistics on iPad"></li>
+          <li><h3>Every read, remembered</h3><p>Progress, sessions and rereads in one place.</p><img src="./images/readstats/screens/ipad-book.webp" width="800" height="920" loading="lazy" alt="A book page on iPad"></li>
+          <li><h3>Your sessions and calendar</h3><p>Everything you logged, next to the month.</p><img src="./images/readstats/screens/ipad-sessions.webp" width="800" height="920" loading="lazy" alt="Sessions on iPad"></li>
+          <li><h3>Your reading at a glance</h3><p>Goals, medals, top books and recent activity.</p><img src="./images/readstats/screens/ipad-goals.webp" width="800" height="920" loading="lazy" alt="Profile on iPad"></li>
+          <li><h3>Show off your reads</h3><p>Share cards for books, recaps and top books.</p><img src="./images/readstats/screens/ipad-share.webp" width="800" height="920" loading="lazy" alt="Share card of top books on iPad"></li>
+        </ul>
+        <div class="rs-arrows">
+          <button type="button" data-step="-1" aria-label="Previous screenshots"><svg class="" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" data-step="1" aria-label="More screenshots"><svg class="" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="rs-section rs-story" aria-labelledby="built">
+      <h2 id="built">How I built it</h2>
+      <div class="rs-row">
+        <h3>It started with a spreadsheet</h3>
+        <div>
+          <p>My wife tracked her reading in a sprawling Excel file. I wanted to give her something she'd enjoy using, learn mobile development by shipping a real app, and take one project all the way from idea to store.</p>
+        </div>
+      </div>
+      <div class="rs-row">
+        <h3>The web app I dropped</h3>
+        <div>
+          <p>I was convinced a React and Django web app was the right call. Testing it with my wife made it clear this belonged on a phone, so I switched to Flutter: one codebase for iPhone and Android.</p>
+        </div>
+      </div>
+      <div class="rs-row">
+        <h3>Shipping to iPhone without a Mac</h3>
+        <div>
+          <p>Apple's tools only run on macOS, and I work on Windows. That was the hardest part of the project. At first, getting a build onto a phone took four steps, and the app stopped working after seven days unless I signed it again.</p>
+          <div class="rs-pipe">
+            <div>
+              <h4>At first</h4>
+              <ol><li>Build a .zip on a cloud Mac</li><li>Repackage it as an .ipa</li><li>Sideload it with AltStore</li><li>Move it across with iCloud and iTunes</li></ol>
+            </div>
+            <div>
+              <h4>Now</h4>
+              <ol><li>Codemagic builds and signs in the cloud</li><li>It goes to TestFlight and the App Store</li></ol>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="rs-row">
+        <h3>Working alone, in the open</h3>
+        <div>
+          <p>I planned the work as small GitHub issues across four milestones, then ran betas on TestFlight and Google Play with a Discord for feedback. Version 1.0 reached the App Store on July 2, 2026.</p>
+          <dl class="rs-numbers">
+            <div><dt>commits since February 2025</dt><dd>486</dd></div>
+            <div><dt>issues closed across four milestones</dt><dd>241</dd></div>
+            <div><dt>releases, v1.0.0 to v1.4.0</dt><dd>13</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="rs-section" aria-labelledby="shipped">
+      <h2 id="shipped">What has shipped</h2>
+      <ol class="rs-releases">
+        <li><h3>Version 1.0</h3><p>July 2026</p><ul><li>Open Library search</li><li>Profile page</li><li>Share cards</li></ul></li>
+        <li><h3>Version 1.1</h3><p>July 2026</p><ul><li>Scan a stack of books</li><li>Camera cover editor</li><li>Bookmory import</li></ul></li>
+        <li><h3>Version 1.2</h3><p>August 2026</p><ul><li>Reading reminders</li><li>Monthly recaps</li><li>Full-screen timer</li><li>Yearly heatmap</li></ul></li>
+        <li><h3>Version 1.3</h3><p>November 2026</p><ul><li>Yearly recap</li><li>Book series</li><li>Edition picker</li><li>Automatic backup</li></ul></li>
+        <li><h3>Version 1.4</h3><p>December 2026</p><ul><li>Rereads</li><li>Lock Screen timer</li><li>Library health</li><li>Tablet layouts</li></ul></li>
+      </ol>
+    </section>
+
+    <section class="rs-section" aria-labelledby="hood">
+      <h2 id="hood">Under the hood</h2>
+      <dl class="rs-specs">
+        <div><dt>App</dt><dd>Flutter and Dart, with layouts for phones and tablets</dd></div>
+        <div><dt>Your library</dt><dd>A SQLite database on your device, with optional backup to your own Google Drive or a folder</dd></div>
+        <div><dt>Book details</dt><dd>Open Library search and barcode scanning, plus import from Goodreads and Bookmory</dd></div>
+        <div><dt>Lock Screen timer</dt><dd>A Live Activity that also shows in the Dynamic Island</dd></div>
+        <div><dt>Usage and crashes</dt><dd>Anonymous Firebase counts and crash reports that never include your books, and that you can turn off</dd></div>
+        <div><dt>The totals on this page</dt><dd>A GitHub Action adds them up once a day from anonymous library counts</dd></div>
+      </dl>
+      <p class="rs-links"><a href="https://github.com/tyshoe/ReadStats" target="_blank" rel="noopener">Read the code on GitHub</a><a href="https://github.com/tyshoe/ReadStats/blob/main/PRIVACY.md" target="_blank" rel="noopener">Privacy policy</a></p>
+    </section>
+
+    <section class="rs-beta" id="android" aria-labelledby="beta">
+      <div>
+        <h2 id="beta">Have an Android phone?</h2>
+        <p>Google Play needs at least 12 testers before ReadStats can launch there. Joining takes two steps, with the same Google account for both.</p>
+        <ol>
+          <li><a class="btn btn-primary" href="https://groups.google.com/g/readstatsbeta" target="_blank" rel="noopener">Join the Tester Group</a></li>
+          <li><a class="btn btn-primary" href="https://play.google.com/apps/testing/com.tyshoe.readstats" target="_blank" rel="noopener">Become a Tester</a></li>
+        </ol>
+        <p>Tell me what you find on <a href="https://discord.gg/cA6CDkUY4x" target="_blank" rel="noopener">Discord</a> or at <a href="mailto:readstatsdev@gmail.com">readstatsdev@gmail.com</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Designed &amp; built by Tyler Shoemake</p>
+  </footer>
+</body>
+
+</html>

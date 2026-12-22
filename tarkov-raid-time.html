@@ -61,7 +61,7 @@
   .time .value {
     display: flex;
     justify-content: center;
-    font-size: clamp(2.4rem, 11vw, 6.25rem);
+    font-size: clamp(2.4rem, 8.4vw, 6.25rem);
     line-height: 1;
     text-shadow: 0 0 22px rgba(154, 136, 102, 0.18);
   }
@@ -93,6 +93,7 @@
   /* Narrow screens (e.g. a phone as a second display): stack the two times
      so they never overflow, and turn the divider horizontal. */
   @media (max-width: 560px) {
+    .time .value { font-size: clamp(2.4rem, 16vw, 5.5rem); }
     .clock { flex-direction: column; gap: clamp(1rem, 4vh, 2rem); }
     .divider {
       width: 55%;

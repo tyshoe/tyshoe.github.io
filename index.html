@@ -15,11 +15,20 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles/default.css?v=3">
-    <link rel="stylesheet" href="styles/navigation.css?v=11" />
-    <link rel="stylesheet" href="styles/projects.css?v=5" />
-    <link rel="stylesheet" href="styles/home.css?v=7" />
-    <script src="scripts.js?v=2" defer></script>
+    <link rel="stylesheet" href="styles/default.css?v=4">
+    <link rel="stylesheet" href="styles/navigation.css?v=12" />
+    <link rel="stylesheet" href="styles/projects.css?v=6" />
+    <link rel="stylesheet" href="styles/home.css?v=8" />
+    <script src="scripts.js?v=3" defer></script>
+    <meta name="description" content="Tyler Shoemake is a software engineer and the maker of ReadStats, a private reading tracker on the App Store.">
+    <link rel="canonical" href="https://tyshoe.github.io/">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://tyshoe.github.io/">
+    <meta property="og:title" content="Tyler Shoemake, Software Engineer">
+    <meta property="og:description" content="Tyler Shoemake is a software engineer and the maker of ReadStats, a private reading tracker on the App Store.">
+    <meta property="og:image" content="https://tyshoe.github.io/images/share.png">
+    <meta name="twitter:card" content="summary_large_image">
     <title>Tyler Shoemake — Software Engineer</title>
 </head>
 
@@ -58,18 +67,17 @@
         <div class="hero-content">
             <p class="hero-greeting">Hi there, I'm</p>
             <h1 class="hero-name">Tyler Shoemake<span class="accent">.</span></h1>
-            <h2 class="hero-role">Software Engineer</h2>
+            <h2 class="hero-role">Software Engineer III</h2>
             <p class="hero-tagline">
                 I'm a software engineer at <b>Idaho Forest Group</b>, where I
                 build automated solutions and HMIs that give operators
                 real-time insight and control over inventory and operations.
-                I hold a <b>B.S. in Computer Science</b> from The University
-                of Southern Mississippi, and I'm open to opportunities where
-                I can make meaningful contributions and keep growing.
+                On my own time I build <b>ReadStats</b>, a reading tracker on
+                the App Store. I'm open to new opportunities.
             </p>
             <div class="hero-actions">
-                <a href="resume.html" class="btn btn-primary">View Resume</a>
-                <a href="projects.html" class="btn btn-secondary">See Projects</a>
+                <a href="#readstats" class="btn btn-primary">See ReadStats</a>
+                <a href="resume.html" class="btn btn-secondary">View Resume</a>
             </div>
             <div class="hero-socials">
                 <!-- LinkedIn -->
@@ -99,66 +107,78 @@
             </div>
         </div>
         <div class="hero-picture">
-            <img src="./images/portrait.jpg" alt="Portrait of Tyler Shoemake">
+            <img src="./images/portrait-square.webp" width="560" height="560" alt="Portrait of Tyler Shoemake">
+        </div>
+    </section>
+
+    <section class="flagship" id="readstats" aria-labelledby="readstats-title">
+        <div class="flagship-inner">
+            <div class="flagship-text">
+                <div class="flagship-name">
+                    <img src="./images/readstats/icon.webp" width="56" height="56" alt="">
+                    <h2 id="readstats-title">ReadStats</h2>
+                </div>
+                <p class="flagship-lead">A private reading tracker for people who like stats.</p>
+                <p>
+                    My wife tracked every book in a giant spreadsheet, so I
+                    built her something better. It grew into a full app that I
+                    design, build and ship on my own, with a reading timer,
+                    goals, detailed stats and a recap of your year. It's free,
+                    with no ads and no account, and your library stays on your
+                    device.
+                </p>
+                <dl class="flagship-totals">
+                    <div><dt>books tracked</dt><dd data-total="books_tracked">2,048</dd></div>
+                    <div><dt>hours read</dt><dd data-total="hours_read">1,365</dd></div>
+                </dl>
+                <div class="flagship-actions">
+                    <a class="store-badge" href="https://apps.apple.com/app/id6748966946" target="_blank" rel="noopener">
+                        <img src="./images/readstats/app-store.png" width="175" height="52" alt="Download ReadStats on the App Store">
+                    </a>
+                    <a class="btn btn-secondary" href="readstats.html">See How I Built It</a>
+                </div>
+                <p class="flagship-note">For iPhone and iPad, with Android in beta. Built with Flutter and Dart.</p>
+            </div>
+            <div class="flagship-screens">
+                <img src="./images/readstats/screens/iphone-library.webp" width="520" height="832" loading="lazy" alt="Library screen with a grid of book covers">
+                <div class="demo" data-demo>
+            <video width="720" height="1560" poster="./images/readstats/video-poster.webp" preload="none" muted loop playsinline controls aria-label="A 30-second tour of ReadStats">
+                <source src="./video/readstats.mp4" type="video/mp4">
+            </video>
+            <button type="button" class="demo-btn demo-play" aria-label="Play video" hidden>
+                <svg class="when-off" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>
+                <svg class="when-on" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg>
+            </button>
+            <button type="button" class="demo-btn demo-sound" aria-label="Turn sound on" hidden>
+                <svg class="when-off" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4zM16 9.500l5 5M21 9.500l-5 5"/></svg>
+                <svg class="when-on" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4zM15.500 9a4 4 0 010 6M18.500 6.500a8 8 0 010 11"/></svg>
+            </button>
+        </div>
+                <img src="./images/readstats/screens/iphone-stats.webp" width="520" height="842" loading="lazy" alt="Statistics screen showing when you read, by day and time">
+            </div>
         </div>
     </section>
 
     <section class="projects-container">
         <div class="featured-projects-div">
             <p class="section-title">Portfolio</p>
-            <h2 class="section-heading">Featured Projects</h2>
+            <h2 class="section-heading">More Projects</h2>
 
             <div class="projects-div">
                 <div class="project-card">
                     <div class="project-image">
-                        <img src="./images/projects/ReadStats.png" alt="ReadStats app screens showing library, statistics, and reading timer" />
+                        <img src="./images/projects/Terraflap.webp" width="800" height="659" loading="lazy" alt="Screenshot of the Terraflap game" />
                     </div>
                     <div class="project-details">
                         <div class="project-label">
-                            <div class="project-title">ReadStats</div>
-                            <a href="https://github.com/tyshoe/ReadStats" class="project-link" target="_blank"
-                                aria-label="View ReadStats source on GitHub">
-                                <svg xmlns="http://www.w3.org/2000/svg" role="img" width="22" height="22" viewBox="0 0 16 16" fill="currentColor" stroke-width="0">
-                                    <title>GitHub</title>
-                                    <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
-                                </svg>
-                            </a>
-                            <a href="https://apps.apple.com/app/id6748966946" class="project-link" target="_blank"
-                                aria-label="Download ReadStats on the App Store">
-                                <svg xmlns="http://www.w3.org/2000/svg" role="img" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke-width="0">
-                                    <title>App Store</title>
-                                    <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.03 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"></path>
-                                </svg>
-                            </a>
-                        </div>
-                        <div class="project-subtitle">Personal Project · On the App Store</div>
-                        <div class="project-description">
-                            My largest project to date — a cross-platform mobile app
-                            to log books, track reading sessions, and view detailed
-                            stats like pages read, time spent, and average reading
-                            speed.
-                        </div>
-                        <div class="project-tags">
-                            <span>Mobile App</span>
-                            <span>Flutter</span>
-                            <span>Dart</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="./images/projects/Terraflap.png" alt="Screenshot of the Terraflap game" />
-                    </div>
-                    <div class="project-details">
-                        <div class="project-label">
-                            <div class="project-title">Terraflap</div>
+                            <h3 class="project-title">Terraflap</h3>
                             <a href="https://github.com/tyshoe/Terraflap" class="project-link" target="_blank"
                                 aria-label="View Terraflap source on GitHub">
                                 <svg xmlns="http://www.w3.org/2000/svg" role="img" width="22" height="22" viewBox="0 0 16 16" fill="currentColor" stroke-width="0">
                                     <title>GitHub</title>
                                     <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
                                 </svg>
+                                <span>Code</span>
                             </a>
                         </div>
                         <div class="project-subtitle">Senior Capstone Project</div>
@@ -175,19 +195,52 @@
                 </div>
 
                 <div class="project-card">
+                  <div class="project-image">
+                    <img src="./images/projects/TarkovRaidTime.webp" width="800" height="450" loading="lazy" alt="Live in-game raid time for Escape from Tarkov, in the game's Bender font" />
+                  </div>
+                  <div class="project-details">
+                    <div class="project-label">
+                      <h3 class="project-title">Tarkov Raid Timer</h3>
+                      <a href="./tarkov-raid-time.html" class="project-link" target="_blank"
+                        aria-label="Open the live Tarkov Raid Time demo">
+                        <svg xmlns="http://www.w3.org/2000/svg" role="img" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <title>Live demo</title>
+                          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                          <polyline points="15 3 21 3 21 9"></polyline>
+                          <line x1="10" y1="14" x2="21" y2="3"></line>
+                        </svg>
+                                        <span>Open</span>
+                                    </a>
+                    </div>
+                    <div class="project-subtitle">Personal Project</div>
+                    <div class="project-description">
+                      Shows the live in-game raid time for Escape from Tarkov, computed
+                      entirely from your system clock. Originally a Python desktop app —
+                      rebuilt as a single self-contained web page (the game's Bender font
+                      baked in) so there's nothing to install.
+                    </div>
+                    <div class="project-tags">
+                      <span>JavaScript</span>
+                      <span>HTML/CSS</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="project-card">
                     <div class="project-image">
-                        <img src="./images/projects/ColorSubstitution.gif"
+                        <img src="./images/projects/ColorSubstitution.webp" width="700" height="441" loading="lazy"
                             alt="Demo of the Color Substitution app" />
                     </div>
                     <div class="project-details">
                         <div class="project-label">
-                            <div class="project-title">Color Substitution</div>
+                            <h3 class="project-title">Color Substitution</h3>
                             <a href="https://github.com/tyshoe/Change_image_color" class="project-link" target="_blank"
                                 aria-label="View Color Substitution source on GitHub">
                                 <svg xmlns="http://www.w3.org/2000/svg" role="img" width="22" height="22" viewBox="0 0 16 16" fill="currentColor" stroke-width="0">
                                     <title>GitHub</title>
                                     <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
                                 </svg>
+                                <span>Code</span>
                             </a>
                         </div>
                         <div class="project-subtitle">Work Project</div>
@@ -225,7 +278,7 @@
             <li>Scriptable</li>
             <li>VS Code</li>
             <li>Visual Studio</li>
-            <li>Github</li>
+            <li>GitHub</li>
         </ul>
     </section>
 
